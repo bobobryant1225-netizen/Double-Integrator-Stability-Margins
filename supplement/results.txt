@@ -1,0 +1,84 @@
+--- example
+fixed 13/20 ++++++ 0
+fixed 653/1000 ++++++ 0
+smooth 13/20 ++++++ 0
+smooth 653/1000 ++++++ 0
+Q6 13/20 +++++++-+ 2
+Q6 653/1000 +++++++-+ 2
+Q3 13/20 ++++++ 0
+Q3 653/1000 ++++-+ 2
+P0 13/20 ++++++ 0
+P0 653/1000 ++++++ 0
+S,m,cap 1/9 9 10
+S,m,cap 99999991/900000000 10 10
+S,m,cap 1/10 10 10
+S,m,cap 1/11 11 10
+S,m,cap 1/2 2 33
+single-crossing counterexample OK
+--- bounds
+6 5 D*, test slack, two endpoint slacks 0.36388434 0.06367996 0.20544152 0.09481115
+6 6 D*, test slack, two endpoint slacks 0.38199956 0.02420007 0.26587637 0.15397567
+6 7 D*, test slack, two endpoint slacks 0.39202389 0.03299221 0.26127466 0.14941643
+6 8 D*, test slack, two endpoint slacks 0.39572643 0.04482063 0.30191306 0.10630141
+6 9 D*, test slack, two endpoint slacks 0.40048967 0.03068141 0.34615934 0.04852284
+8 small t 0.4 0.14916330024459115
+8 small t 0.55 0.026119911564290683
+8 small t 0.6 0.006011699093439818
+8 sign 0.6 0.7204589892294946 0.0073
+8 sign 0.7 0.501372138063279 0.0319
+9 moment 5 pass
+9 moment 6 pass
+9 moment 7 pass
+9 polynomial signs, step constants and coefficient bounds pass
+9.3 uniform counterexample 38971601/6146560000 feasible endpoint -33088213/224788480000
+7 and 9 boundary checks pass
+8-stage original product, S = 1/8 F = 38971601/6146560000
+8-stage original product, S = 1/7 F = -33088213/224788480000
+--- tables
+3 all cost max 0.133033928, gap bound 0.750000000, certified gain >= 0.750000
+4 all cost max 0.087057935, gap bound 0.294862475, certified gain >= 0.294000
+5 .2--.3 cost max 0.061765410, gap bound 0.075349018, certified gain >= 0.075000
+5 other cost max 0.092494480, gap bound 0.161959759, certified gain >= 0.160000
+Worked row passed
+6 .217--.23 cost max 0.047126833, gap bound 0.002162654, certified gain >= 0.050686
+6 .23--.27 cost max 0.055926287, gap bound 0.028396204, certified gain >= 0.068321
+6 other cost max 0.081156072, gap bound 0.085028154, certified gain >= 0.084000
+7 .27--.3 cost max 0.051668209, gap bound 0.061613359, certified gain >= 0.061000
+7 other cost max 0.075743002, gap bound 0.085854535, certified gain >= 0.085000
+PASS: 9 rows; shared x threshold and both exceptional gains verified.
+PASS: 22 terminal root brackets and 9 exclusion intervals.
+--- budget
+minimizer 29 E bounds times 10^10 (46380921697, 46380921698)
+2 (49999999999, 50000000001) excess times 10^10 (780294606, 780294607)
+3 (47166996059, 47166996060) excess times 10^10 (169482264, 169482265)
+4 (46698550379, 46698550380) excess times 10^10 (68482615, 68482616)
+5 (46544301837, 46544301838) excess times 10^10 (35225720, 35225721)
+6 (46476507784, 46476507785) excess times 10^10 (20608923, 20608924)
+7 (46441459661, 46441459662) excess times 10^10 (13052341, 13052342)
+8 (46421347685, 46421347686) excess times 10^10 (8716081, 8716082)
+9 (46408938338, 46408938339) excess times 10^10 (6040552, 6040553)
+10 (46400864324, 46400864325) excess times 10^10 (4299747, 4299748)
+11 (46395395647, 46395395648) excess times 10^10 (3120668, 3120669)
+12 (46391574425, 46391574426) excess times 10^10 (2296790, 2296791)
+13 (46388838154, 46388838155) excess times 10^10 (1706834, 1706835)
+14 (46386840455, 46386840456) excess times 10^10 (1276119, 1276120)
+15 (46385359529, 46385359530) excess times 10^10 (956822, 956823)
+16 (46384248616, 46384248617) excess times 10^10 (717303, 717304)
+17 (46383407868, 46383407869) excess times 10^10 (536033, 536034)
+18 (46382767707, 46382767708) excess times 10^10 (398010, 398011)
+19 (46382278635, 46382278636) excess times 10^10 (292563, 292564)
+20 (46381904788, 46381904789) excess times 10^10 (211960, 211961)
+21 (46381619768, 46381619769) excess times 10^10 (150508, 150509)
+22 (46381403863, 46381403864) excess times 10^10 (103957, 103958)
+23 (46381242167, 46381242168) excess times 10^10 (69095, 69096)
+24 (46381123282, 46381123283) excess times 10^10 (43462, 43463)
+25 (46381038402, 46381038403) excess times 10^10 (25162, 25163)
+26 (46380980663, 46380980664) excess times 10^10 (12713, 12714)
+27 (46380944670, 46380944671) excess times 10^10 (4953, 4954)
+28 (46380926150, 46380926151) excess times 10^10 (960, 961)
+cubic witness OK
+1/100 minimum order cap 4
+1/1000 minimum order cap 8
+1/10000 minimum order cap 15
+Section 10 percent intervals passed
+All scripted checks passed
