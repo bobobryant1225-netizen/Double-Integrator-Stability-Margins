@@ -1,0 +1,639 @@
+
+\AddToHook{package/breakurl/before}{\let\savedpdfmode\ifpdf\let\ifpdf\iftrue}
+\AddToHook{package/breakurl/after}{\let\ifpdf\savedpdfmode}
+\documentclass[final,nohypdvips]{siamart251216}
+\usepackage{amssymb}
+\headers{WORST-CASE LAG CHAINS AND ORDERED SWITCHING}{AUTHOR REVIEW / V0.37}
+\title{Worst-case stability margins and ordered switching for lag chains with two prescribed moments}
+\author{Author information pending --- v0.37}
+\newsavebox{\eqbox}
+\newcommand{\fitrow}[1]{\sbox{\eqbox}{$\displaystyle #1$}\ifdim\wd\eqbox>\linewidth\typeout{WIDE \the\inputlineno: \the\wd\eqbox}\resizebox{\linewidth}{!}{\usebox{\eqbox}}\else\usebox{\eqbox}\fi}
+\begin{document}
+\emergencystretch=1em
+\maketitle
+\begin{abstract}
+How much total lag can a feedback loop tolerate when only the first two nonconstant coefficients of the lag denominator are known? We study a double integrator whose position and velocity feedback share a cascade of first-order lags. At fixed normalized variance, we minimize the first instability threshold over all finite cascades. A three-coordinate variation and a necessary condition on the repeated time constants give a finite list independent of the gain ratio. As that ratio increases, the worst case visits a prefix of the list without skipping a candidate. A separate comparison shows that the relative overestimate from an order cap grows strictly once positive and has a sharp high-gain bound. This bound determines the least search order for a prescribed accuracy uniformly over positive gains.
+\end{abstract}
+\begin{keywords}robust stability, cascaded lags, moment constraints, order selection\end{keywords}
+\begin{MSCcodes}93D09, 93D15\end{MSCcodes}
+\section{How much lag can a feedback loop tolerate?}
+Suppose a velocity and position controller drives a double integrator through an actuator modeled by stable first-order lags in series. A low-frequency measurement gives two coefficients of its normalized denominator. Several realizations fit those data. If one such realization is stable in closed loop, can we certify the others? If the number of stages is unknown, how many must we examine to make a reliable decision?
+Let $k_p,k_v>0$ be the position and velocity gains. A lag chain acts on the combined signal. Write $T$ for the total time constant and $p_i$ for the fraction assigned to stage $i$. The characteristic polynomial is
+\[
+ P(s,T)=s^2\prod_i(1+p_iTs)+k_v s+k_p,\qquad
+ p_i\ge0,\quad\sum_i p_i=1.
+\]
+Zero shares drop out, and we identify permutations. The first two nonconstant coefficients of the product are $T$ and $qT^2$, where $q=(1-S)/2$ and $S=\sum_i p_i^2$. Fix the shares and increase $T$ from zero. Let $M$ denote the first value at which a root reaches the imaginary axis. How small can $M$ be given $S$ and an optional bound $N$ on the number of positive shares? We allow $N=\infty$ to mean the union of all finite orders. Put $C=k_v^2/k_p$ and $m=\lceil1/S\rceil$. Cauchy's inequality requires $N\ge m$. For $S=1$ only a single stage is possible and $M=k_v/k_p$. Henceforth $0<S<1$.
+
+For a measured denominator $1+D_1s+D_2s^2+\cdots$, the test uses $T=D_1$ and $S=1-2D_2/D_1^2$. In defining the margin we dilate every time constant by the same factor. The measured pair selects one point on this ray. The comparison across rays holds $S$ fixed, so the variance along each ray scales as $T^2$.
+
+\textbf{Why moment matching alone is insufficient.}
+The sum of independent exponential waiting times of means $p_iT$ has mean $T$ and variance $ST^2$. At $S=2/5$ the fixed and smoothed approximations of Cassidy et al.~\cite{ca} with gamma shape $5/2$ give the first two rows below. The last two allocate equal shares to all but one stage. We count open right half-plane roots at $k_p=1,k_v=4$.
+\begin{center}
+\begin{tabular}{llcc}
+\hline
+Chain & Shares (subscripts give multiplicities) & $T=.650$ & $.653$\\
+\hline
+Fixed & $1/3,(1\pm\sqrt{3/10})/3$ &0&0\\
+Smoothed & $2/5,(3\pm\sqrt3)/10$ &0&0\\
+Three stages & $(1+2/\sqrt{10})/3,[(1-1/\sqrt{10})/3]_2$ &0&2\\
+Six stages & $(1+\sqrt7)/6,[1/6-\sqrt7/30]_5$ &2&2\\
+\hline
+\end{tabular}
+\end{center}
+For the first two rows the third elementary symmetric sums are $7/270$ and $3/125$. The Routh first columns are positive except for a negative penultimate entry in each unstable case. At $.653$ even the three-stage models disagree. At $.650$ allowing six stages reveals an instability missed by the three displayed three-stage models. Section 10 will show that at $.650$ \emph{every} feasible three-stage chain is stable. The six-stage row thus demonstrates the effect of relaxing an order constraint. These tests concern the rational realizations alone.
+
+\textbf{Relation to earlier work.}
+Common delays in double-integrator modes~\cite{ho}, distributed position feedback with instantaneous damping~\cite{ki}, and critical gains of first-order loops~\cite{bl} lead to different characteristic equations. Campbell and Jessop~\cite{cj} use moments to approximate a distributed-delay stability boundary. Here the same cascade filters both signals. Restricting the uncertainty to finite convolutions of exponential laws makes it possible to certify an exact extremum even without a bound on their number.
+
+Two familiar families of probability vectors appear in the answer. At fixed second power sum, the norm extremizers of Sakai and Iwata~\cite{sa} include a vector with one large component and a vector of minimal support with at most one smaller positive component. The local extreme points of polynomial coefficient slices studied by Riener and Schabert~\cite{ri} also suggest a restriction on the number of distinct roots. Our objective depends on a crossing frequency that moves with the coefficients. Section 2 exhibits an interior maximum even along a single coefficient interval. We must exclude interior minima and then rule out two positive values both occurring repeatedly. Neither a bound on distinct values nor a classification at each fixed dimension bounds the order.
+
+\textbf{Three distinct conclusions.}
+Theorem 3.1 bounds the order to be searched for all gain ratios at once. Theorem 5.1 determines which entries of that list can win. Single crossing can give monotone choice~\cite{mi} while allowing jumps. For instance, the minimum of $3C,2C+2,C+3$ jumps from the first to the third at $C=3/2$. We prevent such jumps by comparing triples. Theorem 5.2 answers a different question. Even a ratio that stays above one can decrease, as $1+C\exp(-C)$ does for $C>1$. We prove growth of the relative overestimate once it is positive, independently of the triple comparison. This converts a high-gain calculation into a uniform error budget.
+
+\section{First crossing and shape of a minimizer}
+For small positive $T$, put $z=Ts$. All nonzero limiting roots in $z$ lie strictly in the left half-plane. The two remaining roots tend to zero in $z$ and stay bounded in $s$, since otherwise division by $s^2$ would give $1=0$ along a subsequence. Their limits solve $s^2+k_v s+k_p=0$. Zero cannot be a root.
+At $s=i\omega$ put $x=\omega T$ and write
+\[
+ F+iG=R e^{iA}=\prod_i(1+ip_ix),\qquad A=\sum_i\arctan(p_ix).
+\]
+The modulus equation $R=\sqrt{k_p^2+k_v^2\omega^2}/\omega^2$ defines a positive decreasing $\omega(x)$, so $T=x/\omega$ increases from zero to infinity. Thus $A-\arctan(k_v\omega/k_p)$ increases from a negative value to $j\pi/2$ for $j$ positive stages. Crossings occur at multiples of $2\pi$; the first has $0<A<\pi/2$.
+
+To check direction, set $g+ih=\sum_i p_iTs/(1+p_iTs)$ and $v+i\eta=k_v s/(k_p+k_v s)$. The logarithmic derivative of $s^2\prod_i(1+p_iTs)/(k_p+k_v s)$ times $s$ has real part $2+g-v>0$, hence the root is simple. Differentiation gives
+\[
+ \Re\frac{ds}{dT}=\frac{\omega}{T}
+ \frac{(2-v)h+g\eta}{(2+g-v)^2+(h-\eta)^2}>0.
+\]
+The degree is constant for $T>0$, so stability never returns. At first crossing,
+\[
+ C=G^2/F=R\sin^2 A/\cos A,\qquad k_v M=xG,\qquad k_p M^2=x^2F .
+\]
+The first expression has positive derivative in $x$ and covers $(0,\infty)$. The implicit function theorem gives continuity even at zero shares.
+
+\textbf{Three-share variation.}
+Fix the sum and second elementary symmetric sum $d$ of three positive shares and vary their product $r$. Set $y=x^2$ and denote the remaining product by $B=F_B(y)+ixH_B(y)$, with angle $\beta$. Write $1/B=U-ixV$. On $\beta<\pi/2$ both $U$ and $V$ are nonnegative, decreasing in the weak sense, and convex in $y$. Indeed, with $l>0$ remaining positive stages, the angles $\pi/2,3\pi/2,\ldots$ and $\pi,2\pi,\ldots$ strictly below $l\pi/2$ exhaust the roots of $F_B$ and $H_B$, respectively, by degree. Their factors are positive decreasing linear functions up to the first root. Multiplication by the factors $(1+p_i^2y)^{-1}$ preserves these three properties by the product rule. For the empty chain $U=1,V=0$. In either case $(U/y)''>0$.
+
+At fixed $x$, $F_r+iG_r=-ix^3B$, so $F_r\ge0,G_r<0$ and at fixed $C$ we have $y_r>0$. Taking real parts after division by $B$ gives
+\[
+ H(y,M)=1-dy-k_p M^2U/y-k_v MV=0.
+\]
+Here $H_M<0,H_{yy}<0$. At a stationary point $H_y=0$ and $M_{rr}=-H_{yy}y_r^2/H_M<0$. Three distinct positive shares allow variation in either direction through the constant coefficient of their cubic. They therefore cannot coexist at a minimum.
+
+For $u<v$, a double smaller root in $(u,u,v)$ permits only a decrease of $r$, and a double larger root in $(u,v,v)$ only an increase, by the local maximum and minimum of the respective cubics. Differentiating at fixed $C$ gives
+\[
+ \frac{d(k_v M)}{dr}=\frac{Gx^3|B|\cos\beta}{2FG'-GF'}
+ \left[2F+xF'+(G+xG')\tan\beta\right].
+\]
+Primes denote $x$ derivatives. The prefactor is positive. If both values occur twice, the bracket must be nonpositive for the first triple and nonnegative for the second. But $G+xG'>0$ and the first triple leaves a larger remaining angle. This contradiction proves that all but at most one positive share agree. Zeros can be held fixed throughout.
+
+\textbf{Why the moving frequency matters.}
+For three stages take $q=3/10$ and let $r$ denote their product. Then
+\[
+ F=1-qy,\qquad G=x(1-ry),\qquad C=y(1-ry)^2/(1-qy).
+\]
+At $r=1/40$ the polynomial $z^3-z^2+qz-r$ has discriminant $1/8000$ and no nonpositive root. Hence both directions of variation are feasible. At $C=2645/864$ the solution $y=5/3$ is on the first branch since $A\le x<\pi/2$. With empty remainder the derivative bracket is $2(1-2qy)$. Since $y_r>0$, the margin has a strict interior maximum. In particular, ordering by the third power sum $1-3q+3r$ cannot in general rank these margins monotonically.
+
+\section{A gain-independent finite list}
+Write $d_j=\sqrt{(jS-1)/(j-1)}$. At order $j$, solving the two constraints gives one entry $[1+(j-1)d]/j$ and $j-1$ entries $(1-d)/j$, with $d=\pm d_j$. The negative branch is positive only for $S<1/(j-1)$, hence only for $j=m$. Call this default $P_0$, and call the positive branch $Q_j$. Merge duplicates, including the two-stage case.
+\begin{theorem}
+Keep $P_0$ and all $Q_j$ with $\max(3,m)\le j\le\min(N,J)$, where
+\[
+ J=\max\{3,\lceil\min(3C,K_C,K_S)\rceil\},\quad
+ K_C=\frac{3+\sqrt{25+48C}}2,\quad K_S=4+\frac{12\sqrt S}{1-\sqrt S}.
+\]
+This list contains every minimizer. Using $\lceil K_S\rceil$ instead of $J$ gives a common list for every positive gain ratio.
+\end{theorem}
+\begin{proof}
+The uniform case $S=1/j$ is already $P_0$, even if $m>J$. It remains to exclude nonuniform positive-branch candidates of excessive order. For $Q_{k+1}$ with $k\ge3$, let the large and small shares times $x$ be $t>w$, and put $y=kw$, $B=(1+iw)^{k-2}$. Apply the derivative formula to the large and two small entries. Multiplying its bracket by $\cos\beta/|B|>0$ gives
+\[
+ E=1-ty-\frac{4ty+(1+1/k)y^2}{k}+F\Re B/|B|^2.
+\]
+Indeed, writing $P+iQ=(1+it)(1+iw)^2$, substitute $xB'/B=(k-2)w(w+i)/(1+w^2)$, $wP-Q=-(t+w)(1+w^2)$ and $F\Re B+G\Im B=P|B|^2$. At a minimum $E\le0$ by the double smaller root test.
+
+Since $A=\arctan t+k\arctan w\ge\arctan t+\arctan y$, we have $ty<1$ and $y<k\tan(\pi/(2k))\le\sqrt3$. Using $R\ge\sqrt{1+t^2}$ gives
+\[
+ C\ge\frac{(t+y)^2}{(1-ty)\sqrt{1+y^2}},\quad
+ 4ty+(1+1/k)y^2\le\tfrac32(t+y)^2<3C(1-ty).
+\]
+The middle bound follows by completing the square $(3t-y)^2/6$. Thus $k<3C$.
+
+For $k\ge5$, put $\theta=\arctan w$ and $c_j=w\cot(j\theta)$. The recurrence $c_{j+1}=(c_j-w^2)/(1+c_j)$ starts at $c_1=1$. Its right side is increasing and concave. The tangent at $1/j$ gives by induction $c_j\le1/j-a_j w^2$ with $a_j=(j^2-1)/(3j)$, since $a_{j+1}=j/(j+1)+j^2a_j/(j+1)^2$. If $U_j+iV_j=(1+iw)^j$, then $0<U_j\le1$ by the prefix recursion and $V_{j+1}=V_j+wU_j$, so $V_k\le y$. Hence
+\[
+ F=V_k(\cot(k\theta)-t)\le1-ty-(1-k^{-2})y^2/3,\qquad G>t,
+\]
+where the latter follows from $A>\arctan t$. Combining this with $E\le0$ yields, for $b_k=(k+1)(k-4)/(3k^2)$,
+\[
+ 0<F<4ty/k-b_ky^2\le4t^2/(k^2b_k).
+\]
+Consequently $C>(k+1)(k-4)/12$ and $k-4<k-3-4/k<12t/y$. The large share is at most $\sqrt S$, so $t/y\le\sqrt S/(1-\sqrt S)$. Thus $k<K_C,K_S$, also immediate for $k=3,4$. Integer rounding gives the asserted cutoff. For each fixed cap the feasible set including zero shares is compact and its minimum lies in the common list. For any individual finite chain, choose its own order as the cap. Its margin is at least the smallest margin in the full finite list. Since this latter value is attained by a feasible finite chain, it is also the minimum over the union.
+\end{proof}
+
+\section{Comparing chains at a common margin}
+Write $Y=x^2$, $F+ixH$ for the product, $V=YH$, $W=YF$. On the first branch up to the first zero of $F$, $V=xR\sin A$ has positive derivative in $Y$, including both endpoints. At the crossing $V=k_v M$, $W=k_p M^2$. Write $E$ for the terminal value of $V$. Denote divided differences by $[f](u,z)$, using the derivative on the diagonal. All decimals below are rational bounds.
+
+\textbf{Moving between orders.} Identify $Q_2=P_0$ when feasible. From $Q_j$ add a share $s$ increasing from zero to the small share of $Q_{j+1}$. The others are $u$ and $k=j-1$ copies of $v$, with
+\[
+ ju=1-s+\sqrt{k[j(S-s^2)-(1-s)^2]},\qquad kv=1-s-u.
+\]
+The radicand increases up to $1/(j+1)$ and the first equality $v=s$ solves $(1-js)^2+js^2=S$ at the endpoint. Thus $u>v>s$ inside. We have $u'=(v-s)/(u-v)$ and $kv'=-(u-s)/(u-v)$. Average the directions moving $u$, one copy of $v$ and $s$ at rates $u',kv',1$. Each preserves the first two symmetric sums of the triple and increases its product at rate $(u-s)(v-s)$. Hence
+\[
+ \frac{d}{ds}\prod_i(1+p_iX)=(u-s)(v-s)X^3(1+vX)^{j-2}.
+\]
+This bounded identity integrates even from a uniform start. In particular the third elementary symmetric sum $r=e_3$ increases. With $B=(1+ivx)^{j-2}=F_B+ixH_B$, the differences $(V_{\rm old}-V_{\rm new},W_{\rm new}-W_{\rm old})/(Y^2\Delta r)$ average $(F_B,YH_B)$ against $dr/\Delta r$.
+
+\textbf{Changing shape.} For $P_0$ to $Q_m$ with $m\ge3$, write $d=d_m$. Expanding around uniform shares cancels even powers of the deviations. The odd terms give $\Delta r=4\binom m3 d^3/m^3$ and
+\[\fitrow{\frac{\Delta e_l}{\Delta r}= \frac{\sum_{3\le h\le l,\ h\ \mathrm{odd}}(h-1)\binom mh\binom{m-h}{l-h}d^{h-3}} {2\binom m3 m^{l-3}}.}\]
+Thus every $e_l$ is nondecreasing. For any longer move, normalized differences average the intervening steps with weights proportional to $\Delta r$. We omit zero steps.
+
+\section{Switching and truncation}
+Use the gain-independent list of Theorem 3.1, starting with $P_0$ and proceeding in increasing order of $j$. Index distinct entries by $i$. Write $M^{(n)}$ and $E^{(n)}$ for the minima of $M_i$ and $E_i$ under cap $n$. A cap always retains a prefix and includes both shapes at the initial order whenever both occur in the list. All comparisons below use the common list unless explicitly shortened.
+\begin{theorem}[Ordered switching]
+For every feasible cap the sequence $k_v M_i$ decreases strictly to its minimum and then increases strictly, allowing a tie of two adjacent minima. The same holds for $E_i=\lim_{C\to\infty}k_v M_i$. If $r$ is the first minimizer of $E_i$, the minimizing indices as $C$ increases are exactly $1,\ldots,r$ in that order, with just two neighbors tied at each transition. The first transition may change shape at fixed order.
+\end{theorem}
+\begin{theorem}[Truncation]
+For $m\le n\le N\le\infty$, the excess $M^{(n)}/M^{(N)}-1$ is nondecreasing and strictly increasing once positive. Its supremum is $E^{(n)}/E^{(N)}-1$.
+\end{theorem}
+The proof separates two tasks. The inverse-gain comparison in Section 6 proves Theorem 5.2. Section 7 establishes the direction of pairwise crossings, and Sections 8 and 9 prove Theorem 5.1. For retained entries $I$ and omitted entries $J$ up to $N$,
+\[\fitrow{\frac{M^{(n)}}{M^{(N)}}=\max\left(\{1\}\cup\left\{\min_{i\in I}M_i/M_j:j\in J\right\}\right).}\]
+If $J$ is empty the excess is identically zero. Otherwise every omitted order exceeds every retained order. It suffices to prove strict growth of each earlier-to-later ratio above one for distinct orders. Finite minima above one and the outer maximum preserve this property, and limits commute with finite minima.
+
+\textbf{A differential test.} Define inverse gain on a common margin by
+\[\fitrow{t_i(s)=W_i(V_i^{-1}(s))/s^2,\qquad 0<s<E_i.}\]
+Then $t_i'<0$. Write $D=t_2-t_1$. Use the first inequality on the whole first branch of chain 1 and the second on the overlap. Sufficient conditions for growth above one with a common constant $K$ are
+\[\fitrow{s t_1''+(1-K)t_1'>0,\qquad sD'<KD\quad(D<0). \quad\text{(5.1)}}\]
+Indeed, for $s_i=k_v M_i$ with $s_2<s_1$, integrate the first inequality from $s_2$ to $s_1$ and use $D(s_2)=t_1(s_1)-t_1(s_2)$ to obtain
+\[\fitrow{s_1t_1'(s_1)-s_2t_1'(s_2)>K D(s_2)>s_2 D'(s_2).}\]
+Thus $s_1t_1'(s_1)>s_2t_2'(s_2)$ and the ratio grows by
+\[\fitrow{\frac{d\log s_i}{d\log C}=-\frac{1}{C s_i t_i'(s_i)}.}\]
+Continuity precludes a finite right endpoint of the region above one. For computation,
+\[\fitrow{s^3[st''+(1-K)t']=s^2W_{ss}-(3+K)sW_s+(4+2K)W,}\]
+\[\fitrow{W_s=W'/V',\qquad W_{ss}=(W''V'-W'V'')/(V')^3.}\]
+Replacing $(V,W,s,t)$ by $(qV,qW,qs,t/q)$ preserves the signs.
+
+\section{Comparison across orders}
+\textbf{Two stages.} Here $k_v M_2=C/(1+qC)$. At the other chain's frequency,
+\[\fitrow{\frac{M_2}{M}=\frac{1}{G(Y)},\qquad G(Y)=F(Y)/H(Y)+qV(Y).}\]
+As in Section 2, the roots of $F,H$ interlace. At each root $\lambda$ of $H$, $F/H=x\cot A$ has residue $2\lambda/A'(\sqrt\lambda)>0$ in $Y$. Its polynomial part is at most linear, giving
+\[\fitrow{(F/H)''=\sum_\lambda\frac{2\,\mathrm{Res}_{\lambda}(F/H)}{(Y-\lambda)^3}\le0.}\]
+Rolle's theorem accounts for every root of $V'$ between successive zeros of $V=YH$. Since $V'>0$ through the first zero of $F$, these roots lie beyond the first branch, so $V''<0$ there for three or more stages by logarithmic differentiation. Hence $G$ is strictly concave with $G(0)=1$, giving $G'<0$ whenever $G\le1$ at positive arguments.
+
+\subsection{Bounds for \texorpdfstring{$S\ge1/4$}{S at least one quarter}}
+Assume at least three stages in chain 1. Use $z=qY$ and the rescaling above, so $s=qk_v M$, $t=1/(qC)$ and
+\[\fitrow{V=zH,\quad W=zF,\quad H=1-Rz+Ez^2-\cdots,\quad F=1-z+cz^2-\cdots,}\]
+Here $R=e_3/q$, $E=e_5/q^2$ (locally a coefficient), $c=e_4/q^2$. Set $K=1.2$, $Z=9/8$. Locally write $a=1-\sqrt S$, $\tau=a/(2-a)\le1/3$. By Section 4 the coefficients are bounded by their limits along $Q_j$, obtained from $(1+(1-a)X)\exp(aX)$:
+\[\fitrow{R\le a^2(1/2-a/3)/q\le2/9,\qquad c\le a^3(4-3a)/(24q^2)\le5/54.}\]
+The sum outside the largest share is at most $2q$ since the largest is at least $S$. Counting deletions gives $l e_{l+1}\le2qe_l$, hence $e_{l+2}/(qe_l)\le1.5/[l(l+1)]$. Thus the cubic coefficients of $F,H$ have magnitudes at most $.075c,.05E$. Alternating bounds hold on $[0,Z]$ through two derivatives and through three for $W$: differentiation of order $d$ multiplies successive ratios by $(l+1)/(l+1-d)$ for powers starting at $l\ge d$. After the quadratic terms even $4(.075)Z<1$. Consequently $F(Z)\le1-Z+5Z^2/54<0$ and
+\[\fitrow{-1\le F'<0,\quad F''\ge(2-6\cdot0.075 Z)c>1.49c\quad(c>0),\quad W''<0,\quad 0\le W'''\le6c.}\]
+When $c=0$, $F''=0$. Both $H,V'$ are positive throughout ($V'\ge1-2RZ$) with only positive real roots. Their logarithmic derivatives give
+\[\fitrow{-H'/H\ge R,\qquad -V''/V'\ge2R.}\]
+We need
+\[\fitrow{d=-zH'/H\le0.315,\qquad 1\le H/V'=1/(1-d)<1.46.\quad\text{(6.1)}}\]
+Indeed $d\le Rz/(1-Rz)$ suffices for $R\le.21$, covering $q\le.35$ by the limit bound. For $Q_{k+1}$ put $v=2q/(1+\sqrt{1-2q(1+1/k)})$, $b=(1+1/k)v$. Then
+\[\fitrow{R/q=(1-1/k)(1/2-b/3)/(1-b/2)^2,}\]
+\[\fitrow{E=(1-1/k)(1-2/k)(1-3/k)v^2(1-4b/5)/[24(1-b/2)^2].}\]
+For fixed $k\ge3$ these increase weakly with $b$ by differentiation (signs of $1-b$ and $b(1-b)(5-b)$). At $k=12$, $q=3/8$ gives $R<.21$ and $q=.35$ gives $E>.0055$. Order monotonicity therefore covers orders through 13 and gives for the rest with $q>.35$
+\[\fitrow{d\le\frac{(2/9)z-1.83(0.0055)z^2}{1-(2/9)z+0.94(0.0055)z^2}<0.315.}\]
+by alternating bounds and substitution at $Z$. The differential test is used only up to the first zero of $F$. For secants we retain the polynomial bounds up to $Z$. Also $R\ge q/3\ge3\tau/8$ from order four onward by taking $k=3,b=0$ in $R/q$. For the four-stage default the first bound reduces to $(1+d_4)^3(1-3d_4)\ge0$.
+
+\textbf{First test.} Multiply the right side of the identity for $s^3[st''+(1-K)t']$ by $(V')^3/(zH^3)$. With $b_0=1-d$ this gives
+\[\fitrow{6.4 b_0^3 F-4.2b_0^2 W'+z b_0 W''-z W' V''/H.}\]
+Here $0\le-zV''/H\le2d$ by convexity of $H$. For $W'\ge0$ drop the last term. The coefficients of $F,-zF'$ are $b_0^2(6.4b_0-4.2),b_0(4.2b_0-2)>0$, leaving $b_0z^2F''$. For $W'<0$ use $2dW'$ as a lower bound for the last term. This adds $2d$ to the first coefficient and changes the second to $4.2b_0^2-2$. It is positive up to $z=1.06$ by $d\le2z/(9-2z)$. Beyond this, $cz^2\ge z-1>.06$ and the last two contributions total at least
+\[\fitrow{(4.2\cdot0.685^2-2)Z+0.685\cdot1.49\cdot0.06>0.}\]
+
+\textbf{Second test.} At equal $s$ let the arguments be $u,z$ respectively and $\Delta=R_2-R_1>0$. Use chain 1 for the secants:
+\[\fitrow{\begin{gathered}P=[V_1](u,z),\quad B=-[W_1](u,z),\\D=(V_1(z)-V_2(z))/(\Delta z^2),\quad A=(W_2(z)-W_1(z))/(\Delta z^2).\end{gathered}}\]
+Section 4 averages $(F_B,YH_B)$ to give $(D,A)$, with an empty remainder for the cubic shape step and a single share $1/4$ for the quartic step. Remaining shares sum to at most $a$. Indeed $(j-2)(1-d_j)/j\le a$ reduces to $j-2-j\sqrt S\le2(j-1)d_j$, immediate through four and thereafter from $d_j^2\ge(j-4)/(4(j-1))$. For the quartic shape step use $S\le1/3$. Since $a^2=2q\tau$ and remaining coefficients satisfy $(l+1)e_{l+1}\le ae_l$, alternating bounds give
+\[\fitrow{D\ge1-\tau z,\quad D'\ge-\tau,\qquad A\ge0,\quad zA'\le A.}\]
+Now $(z-u)P=\Delta z^2D$ implies $z>u$, and
+\[\fitrow{G=t_2-t_1=\Delta H_2(z)^{-2}(A-DB/P).}\]
+When $G<0$, $B>0$ and $0\le A<DB/P$. Denote $s\,d/ds$ by a dot, $\dot u=\alpha u,\dot z=\beta z$ with $1\le\alpha,\beta<1.46$. Put
+\[\fitrow{L=-\dot D/D+\dot P/P,\qquad J=-2\dot H_2/H_2.}\]
+Since $\dot A\le\beta A$, an upper bound for $(\dot G-KG)H_2^2/\Delta$ is
+\[\fitrow{(\beta+J-K)A+(D/P)[(K+L-J)B-\dot B].}\]
+It suffices at the two endpoints $A=0,DB/P$ to show
+\[\fitrow{(K+L-J)B<\dot B,\qquad (\beta+L)B<\dot B.\quad\text{(6.2)}}\]
+Integrate $V_1'$ at $\xi=(1-v)u+vz$, $0\le v\le1$, to obtain $P$. Since $\dot\xi\ge u$ and $1/(1-\tau z)\le1.6$,
+\[\fitrow{\dot P/P\le-2R_1 u,\quad L\le1.6\tau\beta z-2R_1u,\quad J\ge2R_2\beta z.}\]
+Set $T=u+z$, $U=c_1(u^2+uz+z^2)$. Then
+\[\fitrow{B\le T-1-0.88U,\quad B-uB_u-zB_z\le-1+U,\quad B-zB_z\le c_1 z^2.}\]
+The first follows by integrating $-W_1'(\xi)\le-1+2\xi-3c_1\xi^2+.3c_1\xi^3$. For the others integrate the second derivative bounds $-2U,-2c_1$ from below along radial scaling and in $z$ alone, using $W_1'''\le6c_1$ and $B(u,0)=-F_1(u)\le0$. Both partial derivatives are positive by concavity. Hence
+\[\fitrow{B-\dot B\le-1+U,\qquad \beta B-\dot B\le-1+U+0.46c_1 z^2.}\]
+For three stages $U=0,u\le1,B\le Z$ and
+\[\fitrow{L\le0.876,\qquad K-1+L-J\le0.2+0.85\cdot1.46Z/3<0.876.}\]
+so $.876Z<1$ suffices. Otherwise retain $-2R_1u\le-.75\tau u$ before maximizing over $\tau\le1/3$. Both $L,K-1+L-J$ are bounded by
+\[\fitrow{g(T)=0.876-0.25\max(0,T-Z).}\]
+As $1<T\le2Z$, it remains to verify
+\[\fitrow{U+0.46c_1z^2+g(T)(T-1-0.88U)<1.}\]
+The left side increases separately in $U,T$ since $g\ge.59475$ and $.25(T-1)\le.3125$. At $T=2Z$, $U=3(5/54)Z^2$, $c_1z^2=(5/54)Z^2$ it is below $.965$.
+
+\subsection{Coupled bounds for \texorpdfstring{$1/9\le S<1/4$}{S from one ninth to one quarter}}
+Set $Z=1.16$. In each closed estimation interval $[1/m,1/(m-1)]$, use the following order cap $J$ and bounds $r\le R_i\le R$, $c_i\le C_0$, $l\le E_i'\le e$, where $E_i'$ denotes the coefficient of $z^2$ in $H_i$.
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccccccc}\hline
+m & J & r & R & $C_0$ & l & e & X & k & K\\\hline
+5 & 16 & .1666 & .230 & .088 & 0 & .010 & .249 & .280 & 2.1\\
+6 & 14 & .2000 & .242 & .093 & .002 & .011 & .265 & .301 & 2.3\\
+7 & 13 & .2220 & .251 & .097 & .00444 & .012 & .286 & .330 & 2.5\\
+8 & 12 & .2380 & .257 & .100 & .0068 & .012 & .3125 & .369 & 2.6\\
+9 & 11 & .2500 & .263 & .102 & .00892 & .013 & .33334 & .400 & 2.65\\
+\hline\end{tabular}}\par\smallskip
+
+Indeed $(J-4)^2(m-1)\ge(J+8)^2$. For signed $h=\pm d_j$,
+\[\fitrow{e_p=\binom jp(1-h)^{p-1}(1+(p-1)h)/j^p,\qquad q=(j-1)(1-h^2)/(2j).}\]
+For $p=3,4,5$ the logarithmic derivative of $e_p/q^{\lfloor p/2\rfloor}$ is
+\[\fitrow{\frac{h}{1-h}\left(\frac{2\lfloor p/2\rfloor}{1+h}-\frac{p(p-1)}{1+(p-1)h}\right),}\]
+so the normalized coefficients decrease weakly with $|h|$ on either branch. By Section 4 use uniform order $m-1$ below and $Q_J$ at $S=1/m$ above. For substitution in the numerator use the following lower bounds verified by squaring against $(j-m)/(m(j-1))$.
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccc}\hline
+m & 5 & 6 & 7 & 8 & 9\\\hline
+$d_J$ lower & .38297 & .32025 & .26726 & .21320 & .14907\\
+$d_{J-1}$ lower & .37796 & .31180 & .25482 & .19364 & .11111\\
+\hline\end{tabular}}\par\smallskip
+
+Newton's inequalities for successive ratios of $e_p/\binom jp$ imply
+\[\fitrow{e_{p+2}\le q e_p\,\frac{(j-p)(j-p-1)}{(p+1)(p+2)\binom j2}\qquad(1\le p\le j).}\]
+For $j\le16$ the factors at $p=4,5$ are at most $.037,.022$ and decrease thereafter. As above $F(Z)<0$, $F'<0$, $F'',H''\ge0$ and
+\[\fitrow{1-2R_i z\le V_i'\le1-2R_i z+3E_i'z^2,\qquad -2\le W_i''\le-2+6c_i z<0.}\]
+Hence $H,V'$ have all roots beyond $Z$, $d\ge R_i z$ and by alternating bounds
+\[\fitrow{d\le\frac{Rz-1.85l z^2}{1-Rz+0.95l z^2}\le d_*:=\frac{RZ-1.85l Z^2}{1-RZ+0.95l Z^2}.}\]
+The five maxima are below $.364,.3821,.3921,.396,.4005$, giving $(3+K)(1-d_*)^2>2$. In the first test of (5.1) replace $6.4,4.2$ by $4+2K,3+K$. For $W'<0$ the coefficient of $F$ is $(4+2K)b^3-(3+K)b^2+2(1-b)$ with $b=1-d$. It and its $b$ derivative increase in both variables for $b\ge.599,K\ge2.1$ and exceed $.72,.70$ at the corner. The coefficient of $-zF'$ is $(3+K)b^2-2>0$. For $W'\ge0$ the bound $W'\le1-2z+3c_i z^2$ forces $z<.6,b>.81$ and both coefficients remain positive after dropping the last term.
+
+\textbf{Coupling the differences.} With the preceding secants we claim
+\[\fitrow{D>0,\qquad A\ge0,\qquad zA'\le A,\qquad -zD'\le k A.\quad\text{(6.3)}}\]
+For each ordinary step average over the remaining $j-2$ copies of $w\le(1-d_j)/j$. With $b_p=\binom{j-2}p w^p$ the integrands are
+\[\fitrow{D=1-b_2 z/q+b_4(z/q)^2-\cdots,\qquad A=(z/q)(b_1-b_3 z/q+\cdots).}\]
+Write $x=(j-3)w/2=b_2/b_1$. To see $x\le X$, maximize the bound at $S=1/m$ and use convexity in $d=d_j$ of the right side of
+\[\fitrow{(j-3)(1-d)/j=-2(1-d)+3(1-S)/(1+d).}\]
+Thus check $j=m,J-1$ only. The upper bound on $w^2/q$ also peaks at $S=1/m$, giving with $q_m=(m-1)/(2m)$
+\[\fitrow{b_3/(q b_1)\le H_*=\frac{4X^2(J-5)}{6q_m(J-4)},\qquad X/(1-ZH_*)\le k.}\]
+Also $b_2/q\le3X^2/q_m$, so $Zb_2/q<1$. Successive two-index ratios starting at $b_2,b_3$ are at most $1/6,3/10$ of the initial even and odd ratios, respectively. Alternation thus gives $D\ge1-b_2z/q$, $-zD'\le b_2z/q$, $A\ge(z/q)b_1(1-ZH_*)$, $zA'\le A$.
+For the shape step Section 4 gives $b_p=\Delta e_{p+3}/\Delta e_3$ explicitly:
+\[\fitrow{b_p=\binom{m-3}p m^{-p}\left[1+\binom p2 d_m^2/5+3\binom p4 d_m^4/35+\binom p6 d_m^6/21\right].}\]
+The bracket lies in $[1,1.1]$ by $p\le m-3$, $d_m\le1/(m-1)$. Thus $Zb_2/q\le1.1Z\cdot15/(81\cdot.375)<1$. Even allowing factors $1.1$ for the bracket and two for differentiation the tail ratios stay below one. The claim follows from
+\[\fitrow{\frac{b_2/b_1}{1-Zb_3/(q b_1)} \le\frac{1.1(m-4)/(2m)}{1-1.1Z(m-4)(m-5)/(6m^2\cdot0.375)}< k}\]
+and positive averaging.
+
+\textbf{Endpoint inequalities.} We have $z>u$, $u/z=H_2(z)/H_1(u)\ge1-RZ>.69$ and $\gamma=du/dz=V_2'(z)/V_1'(u)$ satisfies
+\[\fitrow{\gamma\ge\frac{1-2Rz}{1-1.38rz+3ez^2}>0.59.}\]
+by subtracting $.59$ times the denominator and checking the decreasing quadratic at $Z$. If $G<0$ then $B>0$ and
+\[\fitrow{G=\Delta H_2(z)^{-2}(A-DB/P),\qquad 0\le\lambda=AP/(DB)<1.}\]
+Take total derivatives in $z$. Put $d_2=-zH_2'/H_2$, $L=K-(K+2)d_2$. Differentiating and applying the coupled bounds gives
+\[\fitrow{\frac{H_2^2P}{\Delta DB}\big[zG'-K(1-d_2)G\big] \le (1-\lambda)L+\lambda(1+kB/P)-z(B'/B-P'/P).}\]
+Here $s\,d/ds=z(1-d_2)^{-1}d/dz$. Put $a_0=1.59(r-3eZ)$. Integrating $-V_1''\ge2r-6eZ$ along the secant gives $-P'\ge a_0$, $1-2RZ\le P\le1$. Similarly
+\[\fitrow{B'\ge1.59(1-3c_1 z),\qquad B\le-W_1'(z)\le2z-1-2.8c_1 z^2.}\]
+since $4(.037)Z<.2$. Also $B\le z$ from $B(u,0)\le0$ and the partial derivative $B_z\le1$. We obtain
+\[\fitrow{zB'/B>2.72-1.25z\ge1.27.}\]
+by cross multiplication:
+\[\fitrow{2.72-5.1z+(2.5+2.846c_1)z^2-3.5c_1 z^3>0.}\]
+At $c_1=0$ the discriminant is negative, and at $.102$ the coefficients in $Z-z$ are $.0013770432,.06766016,1.547932,.357$. Affinity covers intermediate values. Using $d_2\ge rz$ gives
+\[\fitrow{z(B'/B-P'/P)-L>2.72-K+z[a_0+(K+2)r-1.25]>0.}\]
+by checking $0,Z$ (at $Z$ the five bounds exceed $.205,.265,.261,.301,.346$). Since $a_0<k$,
+\[\fitrow{z(B'/B-P'/P)-1-kB/P>0.27-\frac{Z(k-a_0)}{1-2RZ}>0.}\]
+where the fractions are below $.176,.117,.121,.164,.222$. Both endpoints in $\lambda$ therefore pass the second test. For $S<1/9$, $K_S<10$ and $m\ge10$, so no higher order remains. This proves the truncation theorem.
+
+\section{Direction of a tie and the initial shape change}
+At any finite tie across orders the preceding estimates give $d(t_2-t_1)/ds<0$. Indeed for at least three stages in the first chain some nonempty remainder has positive weight, so $A>0,B>0$ and the strict endpoint estimates apply at $A=DB/P$ or $\lambda=1$. For two stages use strict concavity as above. At the common margin $s$, in the original scaling,
+\[
+ t_2'(s)<t_1'(s)<0,\qquad
+ \frac{d\log(M_1/M_2)}{d\log C}
+ =\frac{1}{Cs}\left(\frac{1}{t_2'(s)}-\frac{1}{t_1'(s)}\right)>0 .
+\]
+Thus the earlier-to-later ratio crosses one upwards. Near zero $k_v M=C+(e_3-q)C^2+O(C^3)$, so it starts below one. Strict growth above one now shows a finite crossing occurs exactly when the later terminal value is smaller.
+
+After merging duplicates the only possible same-order pair is $P_0,Q_m$, $3\le m\le10$. For $m=3$, $A=0,D=1,B=u+z-1$, so at $B=0$ differentiate $G=-\Delta B/H_2^2$ directly. Both arguments increase with the common margin, so $dB/ds>0$ and $dG/ds<0$ there. For $m=4$ the quartic estimates above include this step and for $5\le m\le9$ take $\lambda=1$. For $m=10$, uniform orders nine and ten give
+\[\fitrow{r=0.259,\quad R=0.267,\quad C_0=0.104,\quad e=0.0125,\quad Z=1.16.}\]
+Again $F(Z)<0$. The shape expansion still terminates at $p\le7$ and the bracket is below $1.1$. With $q\ge4/9$ take
+\[\fitrow{Zb_2/q\le1.1 Z\cdot21/(100\cdot4/9)<1,\quad \frac{1.1\cdot6/20}{1-1.1Z\cdot30/(600\cdot4/9)}<0.39=\kappa.}\]
+Only the endpoint $\lambda=1$ matters. We still have $1-RZ>.69$, $\gamma>.59$, $a_0>.342$ and $B\le z$. Now
+\[\fitrow{zB'/B\ge\frac{1.59z(1-3c_1z)}{2z-1-2.8c_1z^2}>1.25.}\]
+since $1.25-.91z-1.27c_1z^2$ is positive even at $Z,.104$. Thus
+\[\fitrow{z(B'/B-P'/P)-1-\kappa B/P>0.25-Z(0.39-0.342)/(1-2RZ)>0.}\]
+In all same-order cases $G$ crosses downwards at each zero. Initially $G>0$ since $t_i=1/s+R_i-1+O(s)$. If terminal values coincide, the same derivative argument applies at the endpoint since $V_i'>0$ there, so $G$ approaches zero from above. Otherwise the chain with smaller terminal value reaches $t=0$ first. This proves the same crossing criterion including endpoint equality. In particular an adjacent terminal tie contributes no finite switch. For different orders a finite switch would force the limiting ratio strictly above one. For the same order it would contradict positivity of $G$ just before the tied endpoint.
+
+\section{Stationary points in continuous order}
+\textbf{The three-point criterion.}
+At any given gain write $f_i=k_v M_i$, or $f_i=E_i$ at the terminal limit. It suffices for the shape assertion of Theorem 5.1 to prove
+\[
+ f_i<\max(f_{i-1},f_{i+1})\qquad(1<i<\text{length of the list}).
+\]
+Indeed, after the first nonnegative forward difference all subsequent differences must be positive. We return to the order of the switches in Section 9.
+
+An initial triple can be $(P_0,Q_m,Q_{m+1})$ when the two shapes are distinct. On merging a uniform start, $P_0=Q_m$, the first possible triple is $(Q_m,Q_{m+1},Q_{m+2})$, with the same convention for $m=2$. All triples after a distinct initial shape step also have consecutive orders. For an ordinary triple centered at $Q_j$, interpolate its three values at $k=j-2,j-1,j$, where $k$ counts small shares. This interpolation serves only to compare integer orders. If the middle value were at least both neighbors, a maximum would be attained in the interior, possibly at the middle itself. Continuity at a uniform left endpoint suffices. We show that every interior stationary point for $k\ge6$ is a strict minimum.
+
+For real $k\ge6$ let $p+kw=1,p^2+kw^2=S,p\ge w>0$. In the interior $p'=w^2/[2(p-w)]$, $kw'=-w-p'$. Define
+\[\fitrow{\begin{gathered}t=px,\quad v=wx,\quad y=\log x,\\L=\log(1+it)+k\log(1+iv),\quad \theta=\Im L,\quad c=\cos\theta,\quad s=\sin\theta.\end{gathered}}\]
+Use principal logarithms and the unwrapped angle. The first branch solves $C=e^{\Re L}s^2/c$ or $\theta=\pi/2$ at infinity. Here $k$ varies at fixed $S$ and primes denote total derivatives in $k$. Both defining functions increase with $x$ with positive derivative. Let $m=\log(k_v M)=y+\Re L+\log s$ locally. Differentiate $e^L=e^{2m-2y}/C+i e^{m-y}$ along fixed gain, allowing $1/C=0$:
+\[\fitrow{D y'+U=T m',\qquad T=1+c^2-ics,\quad D=L_y+T,\qquad U=L_k\big|_y.}\]
+Here
+\[\fitrow{g+ih=L_y=\frac{it}{1+it}+k\frac{iv}{1+iv},\qquad D=1+g+c^2+i(h-cs).}\]
+Concavity gives $\sin(2k\arctan v)\le k\sin(2\arctan v)$, hence $h>cs$ by angle addition. Also $\Im(T/D)=-[(1+c^2)h+gcs]/|D|^2<0$.
+At fixed $y$, $t_k=v^2/[2(t-v)]$, $v_k=-(v+t_k)/k$. Substitution gives
+\[\fitrow{\begin{gathered}U=\log(1+iv)-\frac{iv}{1+iv}+\frac{v^2}{2(1+it)(1+iv)},\\-U=\frac{i}{1+it}I,\quad I=\int_0^v\frac{r(t-r/2)}{(1+ir)^2}\,dr.\end{gathered}}\]
+where the integral follows by differentiating in $v$ at fixed $t$. Since $v\le\tan(\pi/12)<.269$, $\phi=-\arg I$ lies between zero and $2\arctan v$. Put
+\[\fitrow{\delta=\arg(-U)-\arg D=\pi/2-\arctan t-\phi-\arg D.}\]
+Then $-\pi<\delta<\pi/2$ and taking imaginary parts after division by $D$ shows $m'$ has the sign of $\sin\delta$. At stationarity $\delta=0$, $y'=\lambda=|U|/|D|$, $\theta'=cs\lambda$.
+
+\textbf{Excluding $t\le.6$.} Write $a=\pi/2-\arctan t,Y=kv$. With weight $r(t-r/2)/(1+r^2)^2$, $\tan\phi=2\mathbb E r/(1-\mathbb E r^2)$. The factor multiplying $r$ decreases, so both moments are bounded by those with weight $r$ alone:
+\[\fitrow{\tan\phi\le\frac{4v}{3(1-v^2/2)}.}\]
+Write $X+iZ=(1+it)D$. Then
+\[\fitrow{X=1+\frac{Y(v-t)}{1+v^2}+c^2+tcs,\qquad Z=2t+\frac{Y(1+tv)}{1+v^2}+tc^2-cs>0.}\]
+For $\tan\phi\le Av$, $Atv<1$, $A-2/[3(1+v^2)]\le.8$, use $k\arctan v\le a$ and $\arctan v-v/(1+v^2)\ge2v^3/[3(1+v^2)^2]$ to get
+\[\fitrow{X-AvZ\ge 1-ta+\frac{6v^2(1-0.8tv)}{1+v^2}-Av(2t+a).}\]
+Indeed apply the arctangent bound to $-(t+Av)Y/(1+v^2)$, use $Y\ge6v$ and discard $c^2(1-Atv)+cs(t+Av)$. With right endpoint $b$, $a(b)\le U_0$, $v\le V_0$ from the left endpoint, monotonicity of $ta,2t+a$ gives the lower bound
+\[\fitrow{1-bU_0+\frac{6(1-0.8bV_0)}{1+V_0^2}v^2-A(2b+U_0)v.}\]
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{ccccc}\hline
+
+$t$ range & $U_0$ & $V_0$ & $A$ & lower bound\\\hline
+
+$[0,0.4]$ & 1.191 & 0.269 & 1.39 & 0.14\\
+$[0.4,0.55]$ & 1.069 & 0.202 & 1.37 & 0.025\\
+$[0.55,0.6]$ & 1.031 & 0.181 & 1.36 & 0.005\\
+\hline\end{tabular}}\par\smallskip
+
+Each vertex lies beyond $V_0$. Bounds follow from $\pi/2<1.5708$ and the alternating arctangent sum through $-x^{23}/23$, comparing $6\arctan V_0$ with $a$ at the left. Thus $X>Z\tan\phi$ and $\delta>0$.
+
+\textbf{Angular derivatives.} At stationarity $t>.6$, $v<.174$, $Y<1.044$ since $k\tan(a/k)$ decreases. We claim
+\[\fitrow{\phi_v>1.19,\qquad |\phi_t|<0.051,\qquad |\Im(U_y/U)|<0.854.}\]
+With $W=\int_0^v r(t-r/2)/(1+r^2)\,dr$, sector projection gives $W/\sqrt{1+v^2}\le|I|\le W$. Differentiation yields
+\[\fitrow{\phi_v=\frac{2v(t-v/2)}{(1+v^2)^2 |I|^2} \int_0^v\frac{r(t-r/2)(v-r)(1+vr)}{(1+r^2)^2}\,dr.}\]
+Use $(1+r^2)^{-2}\ge1-2r^2$. Under weight $r(v-r)(t-r/2)$ the second moment is at most $3v^2/10$. Since $|I|\le v^2(t-v/3)/2$, with $b=v/t<.29$,
+\[\fitrow{\phi_v\ge\frac43\frac{(1-b/2)(1-b/4)}{(1-b/3)^2}\frac{1-0.6v^2}{(1+v^2)^2}>1.19.}\]
+Both factors decrease. Symmetrizing $\Im(I_t\bar I)$ gives half the difference of two values of $1/(t-r/2)$ times an angular sine, bounded respectively by $v/[2t(t-v/2)]$ and $2v$. Hence
+\[\fitrow{|\phi_t|\le\frac{v^2(1+v^2)}{2t(t-v/2)}<0.051.}\]
+For $y$ differentiation put $r=v\xi$. The homogeneous factor is real and the logarithmic derivative of $(1+iv\xi)^{-2}$ has modulus at most $2v$. Thus
+\[\fitrow{|\Im(U_y/U)|\le t/(1+t^2)+2v\sqrt{1+v^2}<0.854.}\]
+
+\textbf{Sign change.} At stationarity $U=-\lambda D$. Differentiate $\arg(-U)-\arg D$ using $U'=U_k+\lambda U_y$ and $L_{yk}=U_y$. The two terms in $U_y$ add, giving
+\[\fitrow{D'=U_y+\lambda(L_{yy}+T_\theta cs),\qquad \delta'=\Im(U_k/U)+2\lambda\Im(U_y/U)-\lambda\Im[(L_{yy}+T_\theta cs)/D].}\]
+Since $|T_\theta|=1$, $|L_{yy}|\le h$ and by completing the square using $c^2\ge(cs)^2$,
+\[\fitrow{|D|^2\ge(1.26+c^2)^2+(h-cs)^2\ge1.26^2+0.71h^2.}\]
+we can bound the two terms involving $\lambda$ in absolute sum by $2.70\lambda$. Indeed $h+cs\le t/(1+t^2)+a<1.473$ since $cs\le\pi/2-\theta$, and substitution of $h\ge\max(0,h+cs-.5)$ gives $(h+cs)/|D|<.99$. At fixed $y$,
+\[\fitrow{\Im(U_k/U)=-[1/(1+t^2)+\phi_t]t_k-\phi_v v_k.}\]
+so
+\[\fitrow{\frac{k}{v}\Im(U_k/U) >1.19-\frac{[1/(1+t^2)+0.051]Y-1.19v}{2(t-v)}.}\]
+For $.6<t\le.7$ the subtracted term is below $.721$ by using $.6,1.044$ for $t,Y$ and checking $v=0,.174$ in the linear fraction. Also $h\ge.44+.969Y$, whence
+\[\fitrow{\frac{k\lambda}{v}\le\frac{Yt}{2\sqrt{1+t^2}|D|} \le\frac{0.574Y}{2\sqrt{1.26^2+0.71(0.44+0.969Y)^2}}<0.171.}\]
+by monotonicity in $Y$. Thus $k\delta'/v>1.19-.721-2.70(.171)>0$. For $t\ge.7$, $6\arctan(.162)>a(.7)$ gives $Y<.972$, $v<.162$. The same bound on the subtracted term improves to $.502$. Since $|D|\ge1+t^2/(1+t^2)\ge2t/\sqrt{1+t^2}$, $k\lambda/v\le Y/4$ and $1.19-.502-2.70(.972)/4>0$. Every stationary point is therefore a strict minimum. Three consecutive $Q$ entries centered at $Q_j$, $j\ge8$, cannot have the middle value at least as large as both neighbors, since an interior maximum would result. Continuity suffices at a uniform left endpoint.
+
+\section{Three consecutive entries}
+Take neighbors $L,B,R$ with $B=Q_j$. We show $M_B<\max(M_L,M_R)$, using terminal values at infinity. By Section 7 this is immediate if $E_R>E_B$. Otherwise it suffices to show $L$ has strictly larger margin at the tie of $B,R$, possibly at infinity. Before that tie $R$ has larger margin, and afterwards $L$ does.
+
+Section 8 covers $j\ge8$ unless $L=P_0$ at the same order. Then $j\le9$ since order ten with $m=10$ has no successor. The large share satisfies $p<2/j$, and Section 6 gives $qx^2\le1.16,q\ge5/12$ in original frequency, hence $px<.48$. Section 8 gives a positive derivative at $k=j-1$ which cannot subsequently cross downwards. Thus $R$ has larger margin.
+
+\subsection{The two steps for \texorpdfstring{$3\le j\le7$}{orders three to seven}}
+Use local notation
+\[\fitrow{\begin{gathered}d=\sqrt{(jS-1)/(j-1)},\quad w=(1-d)/j,\quad q=(j-1)(1-d^2)/(2j),\\a=w/q,\quad h=w^2/q,\quad N=j-2.\end{gathered}}\]
+The left step is a shape change for $0<d<1/(j-1)$, otherwise an ordinary order increase. At $d=0$ merge duplicates and use limits in bounds. The middle polynomials in scaled frequency squared are
+\[\fitrow{V(t)=t-rt^2+et^3-ut^4,\qquad W(t)=tF(t)=t-t^2+ct^3-\nu t^4.}\]
+where $r,c,e,\nu,u$ denote $C_3,\ldots,C_7$. For order $n$ with signed parameter $b$,
+\[\fitrow{C_l(n,b)=\binom nl(1-b)^{l-1}(1+(l-1)b)/(n^l q^{\lfloor l/2\rfloor}),\qquad q=(n-1)(1-b^2)/(2n).}\]
+In this section $E_i$ again denotes the terminal margin, so the terminal value of scaled $V_i$ is $qE_i$. Set missing coefficients to zero and include $C_8t^4$ in the right $F$ for order eight. Uniform bounds $r\le1/4,c\le5/56,e\le1/112$ and Newton bounds $\nu/c\le1/70,u/e\le1/196,C_8/\nu\le1/784$ give on $[0,1.1]$ that $V'\ge1-2rt>0,V''\ge-2r,F'<0,W''<0$.
+
+On each step let $\Delta$ be the increase in $r$, with subscripts $L,R$ as appropriate. Define
+\[\fitrow{V_{\text{old}}(t)-V_{\text{new}}(t)=\Delta t^2 D(t),\qquad W_{\text{new}}(t)-W_{\text{old}}(t)=\Delta t^3 D(t)T(t).}\]
+Put $H=ht$ and
+\[\fitrow{P_m(s)=\sum_{k\ge0}\binom m{2k}(-H)^k s^{2k},\qquad Q_m(s)=\sum_{k\ge0}\binom m{2k+1}(-H)^k s^{2k+1}.}\]
+By Section 4 with $s$ the varying small share divided by $w$ and probability measure $de_3/\Delta e_3$,
+\[\fitrow{D=\mathbb E P_m(s),\qquad T/a=\mathbb E Q_m(s)/\mathbb E P_m(s).}\]
+Here $P_m,Q_m$ denote local polynomials. Use $m=N$ on the right, $N-1$ on the ordinary left. Indeed the coefficient ratios $\Delta e_{k+3}/\Delta e_3$ average $\binom mk(ws)^k$. Shape steps needed below have $j=3,4,5$. Use $m=j-3$ and $s=(1\pm d/\sqrt5)/(1-d)$ with equal probabilities, matching the first two moments by the shape expansion. Larger shape steps are excluded below.
+
+\textbf{Moments of ordinary steps.} For order $n$ to $n+1$ let the repeated share $v$ decrease from $v_0$ to $v_1$, with other shares $p,l$. Section 4 gives
+\[\fitrow{-de_3/dv=(n-1)(p-v)(v-l),\qquad (p-v)(v-l)=nv-q-n(n+1)v^2/2.}\]
+Since $v_1$ is the smaller zero of this quadratic, $b=(v_0-v)/(v_0-v_1)$ has density proportional to $(1-b)(A+Bb)$, with $A=(p-v_0)v_0$ at the start and $B=n(n+1)(v_0-v_1)^2/2$. Thus the densities $2(1-b),6b(1-b)$ mix in ratio $3A:B$, so
+\[\fitrow{\operatorname{Var}b\le1/18+(1/2-1/3)^2/4=1/16.}\]
+With $\rho=(n-1)/(n+1)$ parameterize the same $S$ by $0\le y<1$:
+\[\fitrow{d_n=2y/[(n+1)(1-\rho y^2)],\qquad d_{n+1}=(1+\rho y^2)/[n(1-\rho y^2)].}\]
+Substitution and $\mathbb E b=(2A+B)/(2(3A+B))$ yield
+\[\fitrow{\frac{v_0-v_1}{v_0}=\frac{2}{(n+1)(1+\rho y)},\quad \frac{v_0-v_1}{v_1}=\frac{2}{(n-1)(1+y)},\quad \mathbb E b=\frac{1+y+2\rho y^2}{2(1+2y+3\rho y^2)}.}\]
+Thus $U=N\mathbb E_R s$ and $V_*=(N-1)\mathbb E_L s$ satisfy
+\[\fitrow{U=N-\frac{N}{j+1}\frac{1+y+2\rho y^2}{(1+\rho y)(1+2y+3\rho y^2)}\quad(n=j),}\]
+\[\fitrow{V_*=N-1+\frac{N-1}{j-2}\frac{1+3y+4\rho y^2}{(1+y)(1+2y+3\rho y^2)}\quad(n=j-1).}\]
+For shape changes $V_*=(N-1)/(1-d)$. On the right $y=(j+1)d/(1+\sqrt{1+(j^2-1)d^2})$, on the ordinary left $y^2=j((j-1)d-1)/[(j-2)((j-1)d+1)]$. Then $U$ increases concavely and ordinary $V_*$ decreases weakly. Indeed the inverse of $d_n(y)$ is increasing concave. For the final rational factors $f,g$ in the two formulas the numerators of $-f',f'',-g'$ after clearing denominator powers $2,3,2$ have ascending coefficients ($p=\rho$)
+\[\fitrow{\begin{aligned} &(1+p,6p,7p^2+p,6p^2,6p^3),\\ &(4+2p^2,12p^2+30p,18p^3+90p^2,130p^3-2p^2,72p^4+18p^3,54p^4,36p^5),\\ &(0,4-2p,6p+6,18p,12p^2). \end{aligned}}\]
+which are nonnegative. Thus bound $U-V_*$ at the left endpoint for ordinary steps and at both endpoints for shape changes.
+
+\subsection{From moments to bounds}
+Throughout these moment bounds take $0<t\le1.1$. Define before the first pole
+\[\fitrow{M_m(B,H)=Q_m(B/m)/P_m(B/m)=\frac{\tan(m\arctan(B\sqrt H/m))}{\sqrt H},\qquad M_0(0,H)=0.}\]
+For $m\ge1$ its derivative in $B$ is $\cos^2\alpha/\cos^2(m\alpha)\ge1$ with $\alpha=\arctan(B\sqrt H/m)$. It is nondecreasing in $H$ since $m\sin(2\alpha)\ge\sin(2m\alpha)$. On the right $s\le1,H\le2.2/[j(j-1)]$, $N\sqrt H<\pi/2$ and $P_N(s)\ge1-\binom N2H>0$. We claim
+\[\fitrow{T_R(t)/a\ge M_N(U,H).}\]
+With $K=M_N(U,H)\ge U$, the second derivatives of $Q_N-KP_N$ divided by $2H$ for $N=1,\ldots,5$ are
+\[\fitrow{0,\quad K,\quad 3K-3s,\quad 6K(1-Hs^2)-12s,\quad 10K(1-3Hs^2)-30s+10Hs^3.}\]
+All are nonnegative by $U\ge N-N/(j+1)$. Apply Jensen's inequality to this polynomial difference, zero at the mean, then divide by $D_R$.
+
+\textbf{Which estimates require exclusion?}
+The right estimate just proved holds throughout the range and will suffice for the exclusion in Section 9.3. Only after this exclusion will we use the following left estimate. On the left the error is zero for $j=3,4$. For $j=5,6,7$ restrict respectively to all $d$, $d\ge.217$, $d\ge.27$ and $t\le1.08,1.075,1.082$ as justified below. Then
+\[\fitrow{T_L(t)/a\le M_{N-1}(V_*,H)+\epsilon_j H,\qquad (\epsilon_5,\epsilon_6,\epsilon_7)=(.27,.16,.22).}\]
+Indeed ordinary steps have $s=1+2(1-b)/[(j-2)(1+y)]$ so variance is at most $1/[4(j-2)^2(1+y)^2]$. Use $y>.247,.575$ for six and seven. For the five-stage shape change use the two-point variance. With $m=N-1$, $\mu=\mathbb E_Ls$ and $K=M_m(V_*,H)$ use $1-\binom m2Hs^2\le P_m(s)\le1$ and $K\le V_*/(1-\binom m2H\mu^2)$ to obtain
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{cccccc}\hline
+
+$j$ & max $H$ & max $V_*$ & max variance & min $D_L$ & max $K$\\\hline
+
+5 & .108 & 8/3 & .0625 & .80 & 3.31\\
+6 & .0462 & 3.709 & .0101 & .78 & 4.71\\
+7 & .0297 & 4.653 & .00404 & .75 & 6.15\\
+\hline\end{tabular}}\par\smallskip
+
+Here $V_*\sqrt H<\pi/2$. For $f=Q_m-KP_m$, $f(\mu)=0$ and $f''\le2HC$ respectively with $C=K,3(K-1),6K$. Hence
+\[\fitrow{f(s)\le f'(\mu)(s-\mu)+HC(s-\mu)^2,\qquad T_L/a-K\le HC\operatorname{Var}s/D_L.}\]
+For $U\ge V_*$ and $0<y_0\le x$ set $H=hx,b=V_*^2H$. By monotonicity,
+\[\fitrow{\frac{T_R(x)-T_L(y_0)}a\ge U-V_*+M_N(V_*,H)-M_{N-1}(V_*,H)-\epsilon_jH.}\]
+For $N=3,4,5$ write $D_m^*=P_m(V_*/m)$. Cross multiplication gives the difference of the two $M$ terms as
+\[\fitrow{\frac{V_*^3H}{3}\left(\frac1{(N-1)^2}-\frac1{N^2}\right)\frac{J_N(b)}{D_N^*D_{N-1}^*},}\]
+\[\fitrow{J_3=1+b/5,\quad J_4=1+(21b+b^2)/112,\quad J_5=1+(981b+54b^2+b^3)/6000.}\]
+Both denominators lie in $(0,1]$. With $V_*\ge2,3.5,4+8/15$ respectively, even the first factor exceeds $\epsilon_j H$. Thus the normalized difference is at least $U-V_*$, also true for $j=3,4$ directly. We retain the full factor for the tight six-stage rows.
+
+\subsection{Exclusion at infinite gain}
+Let $z,x$ be the first zeros of the middle and right $F$. We first locate the zeros and establish their monotonicity on the required parameter ranges. Indeed for each term present, the derivatives of $C_4,C_6,C_8$ relative to their uniform values are
+\[\fitrow{-8b/(1+b)^3,\quad -24b(1-b)/(1+b)^4,\quad -48b(1-b)^2/(1+b)^5.}\]
+For $0<t\le1.1$ the positive derivative contribution from $-C_6t^3$ is at most $3t/70$ times the magnitude of the contribution from $C_4t^2$, by the uniform coefficient ratio. The $C_8$ contribution is nonpositive. Thus $F(t)$ is nonincreasing in the nonnegative shape parameter on this interval. For orders three through seven, substitution at uniformity gives first zeros below $1.1$, with right bounds $1.04,1.06,1.08$ for $j=3,4,5$.
+
+Order eight requires the shared moment constraint. Here $j=7$, so $S\ge1/7$ and the right parameter $b=\sqrt{(8S-1)/7}$ is at least $1/7$. Writing $F_{8,b}$ for the scaled polynomial, we obtain
+\[
+ F_{8,b}(11/10)\le F_{8,1/7}(11/10)
+ =-\frac{33088213}{224788480000}<0.
+\]
+Since $F(0)=1$ and $F'<0$ on the interval, this places the first zero strictly below $1.1$ throughout the required range. The uniform eight-stage chain would have $S=1/8$ and cannot serve as the right neighbor here.
+
+In the exclusion argument we use only the right-hand step and the middle polynomial. For $j=6,d\le.217$ or $j=7,d\le.27$, positivity of $D_R,T_R$ gives $F(x)<0$, $x>z$. Put $A=x+z,B=x^2+xz+z^2$. Eliminating $\Delta_R x^2D_R(x)$ using $F(z)-F(x)=\Delta_R x^2D_R(x)T_R(x)$ yields
+\[\fitrow{V_R(x)>V(z)\quad\Longleftrightarrow\quad T_R(x)>\frac{1-cA+\nu B}{1-rA+eB-uA(x^2+z^2)}.}\]
+The first three numerical bounds after $d$ are lower bounds at that endpoint. Add $.0001$ for root upper bounds. The last columns bound the two sides on the interval from the preceding row of the same order.
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{ccccccc}\hline
+
+$j$ & $d$ & $x$ & $z$ & $U$ & left $>$ & right $<$\\\hline
+
+6 & 0 & 1.0850 & 1.0769 & 3.4285 & --- & ---\\
+6 & .15 & 1.0795 & 1.0709 & 3.6775 & 1.668 & 1.628\\
+6 & .19 & 1.0765 & 1.0680 & 3.6995 & 1.586 & 1.577\\
+6 & .205 & 1.0753 & 1.0668 & 3.7059 & 1.556 & 1.550\\
+6 & .212 & 1.0747 & 1.0662 & 3.7087 & 1.543 & 1.539\\
+6 & .215 & 1.0745 & 1.0660 & 3.7098 & 1.537 & 1.534\\
+6 & .217 & 1.0743 & 1.0658 & 3.7105 & 1.533 & 1.532\\
+7 & 0 & 1.0998 & 1.0939 & 4.3750 & --- & ---\\
+7 & .19 & 1.0893 & 1.0828 & 4.6869 & 1.773 & 1.706\\
+7 & .24 & 1.0842 & 1.0777 & 4.7054 & 1.650 & 1.611\\
+7 & .27 & 1.0808 & 1.0744 & 4.7135 & 1.582 & 1.569\\
+\hline\end{tabular}}\par\smallskip
+
+Check signs of $F$ at the brackets with parameters $d,\sqrt{1+(j^2-1)d^2}/j$, enclosing radicals to $10^{-9}$ by squaring. The chord $L=\alpha+\beta d$ joining the listed lower bounds lies below $U$ by concavity. Since $\alpha>3,0<\beta<2$, both $aL,hL^2$ decrease. Thus evaluate $aM_N(L,hx)=aL M_N(1,hxL^2)$ at the right endpoint using the lower root bound. With preceding upper bounds $X,Z$, current lower bounds $x,z$ and endpoint subscripts $0,1$, use the decreasing coefficients to bound the right side by
+\[\fitrow{\frac{1-c_1(x+z)+\nu_0(X^2+XZ+Z^2)} {1-r_0(X+Z)+e_1(x^2+xz+z^2)-4u_0X^3}.}\]
+A positive denominator bound is $1-2(1/4)(1.1)-4C_7(7,0)(1.1)^3$. Thus $E_R>E_B$ throughout these intervals. Remaining right roots are bounded by $1.075,1.082$ respectively.
+
+\subsection{Secant cost at a tie}
+Now $x,z$ denote the right and middle arguments at a tie. Thus $V_R(x)=V(z)$ and $W_R(x)=W(z)\ge0$. Positivity of $D_R,D_L$ gives $0<y_0<z<x$ with $V_L(y_0)=V(z)$ by polynomial continuation. Set
+\[\fitrow{P(t)=[V](z,t),\qquad H_0(t)=-[W](z,t)/(tP(t)).}\]
+Eliminating the displacements gives
+\[\fitrow{H_0(x)=T_R(x),\qquad W_L(y_0)-W(z)=\Delta_L y_0^3D_L(y_0)(H_0(y_0)-T_L(y_0)).}\]
+Hence it suffices to show
+\[\fitrow{[H_0(x)-H_0(y_0)]/a<[T_R(x)-T_L(y_0)]/a.\quad\text{(9.1)}}\]
+We have $x>1/2$ since $[W](z,x)<0$. Subtracting the identity
+\[\fitrow{P(t)H_0(t)=1-F(z)/t-c(t+z)+\nu(t^2+tz+z^2)}\]
+at the two arguments and using $P'\ge-r$ gives
+\[\fitrow{P(y_0)(H_0(x)-H_0(y_0))\le(x-y_0)\{F(z)/(xy_0)-c+3\nu x+rT_R(x)\}.}\]
+
+\textbf{Step sizes.} Write $\ell=\Delta_L/a,b_R=\Delta_R/a$. For ordinary steps set
+\[\fitrow{B_n(y)=\frac{(1-y)(1+2y+3\rho y^2)}{(1+y)(1-\rho y^2)^2}.}\]
+Subtracting the endpoint values of $e_3$ and dividing by $w$ gives
+\[\fitrow{\ell=\frac{2B_{j-1}(y)}{3(j-1)j},\qquad b_R=\frac{2B_j(y)}{3j(j+1)}\frac{\rho(1+y)}{1+\rho y}.}\]
+For shape changes $\ell=2(j-2)(j-1)d^3/[3j(1-d)]\le2/[3j(j-1)]$. For the ordinary left step at $j=3$, $\ell=(1-d)(1+2d)/9\le1/9$.
+
+For $n=3,\ldots,7$ take $b=1.1,1.25,1.4,1.6,1.8$ respectively. To bound $B_n\le b$ put $Y=y/(1-y)$ and verify
+\[\fitrow{p(Y)=b(1+2Y)(1+2Y+(1-\rho)Y^2)^2-(1+4Y+3(1+\rho)Y^2)(1+Y)^2>0.}\]
+For $m=n-2$ the ascending coefficients of $p(m+v)$ and $(1+v)^5p(m/(1+v))$ have the following lower bounds.
+
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{3pt}\begin{tabular}{ccc}\hline
+
+$n$ & right & left\\\hline
+
+3 & 2,6,7,6,2,.5 & 2,5,7,4,1,.1\\
+4 & 18,27,22,11,3,.4 & 18,36,50,23,4,.25\\
+5 & 51,55,36,15,3,.3 & 51,91,173,66,9,.4\\
+6 & 170,143,69,22,3,.26 & 170,278,518,159,17,.6\\
+7 & 410,284,111,29,4,.22 & 410,632,1208,310,28,.8\\
+\hline\end{tabular}}\par\smallskip
+
+For $j=6,.217\le d\le.23$, left $y<1/3$, right $y<.6$. Use only the second expansion with $(n,b,m)=(5,1.125,.5),(6,1.4,1.5)$, whose coefficients exceed or equal $(.20,1.69,3.43,2.81,1,.125)$ and $(4.64,31,49,26,5,.4)$. Also $\rho(1+y)/(1+\rho y)\le.8$ here and at most $(n-1)/n$ in general.
+
+\textbf{Combined bounds.} The columns through $B$ bound $x,r,c,\nu,a,\ell,b_R$ above, $c_0$ bounds $c$ below. The last two columns bound the left side of (9.1) above and $U-V_*$ below. Ranges apply after exclusion. Use the special rows at their endpoints.
+\par\smallskip\noindent\makebox[\linewidth]{\small\setlength{\tabcolsep}{2.6pt}\begin{tabular}{cccccccccccc}\hline
+$j$ & $d$ & $X$ & $R$ & $C$ & $I$ & $A$ & $L$ & $B$ & $c_0$ & cost & gap\\\hline
+3 & all & 1.04 & .112 & 0 & 0 & 1 & .112 & .041 & 0 & .135 & .75\\
+4 & all & 1.06 & .167 & .028 & 0 & .667 & .062 & .032 & 0 & .089 & .294\\
+5 & .2--.3 & 1.08 & .187 & .045 & 0 & .417 & .042 & .025 & .037 & .063 & .075\\
+5 & other & 1.08 & .2 & .05 & 0 & .5 & .042 & .025 & 0 & .094 & .16\\
+6 & .217--.23 & 1.075 & .206 & .059 & .00022 & .329 & .025 & .019 & .054 & .048 & .002\\
+6 & .23--.27 & 1.075 & .204 & .058 & .00022 & .326 & .032 & .022 & .054 & .057 & .028\\
+6 & other & 1.075 & .206 & .059 & .00022 & .329 & .032 & .022 & 0 & .082 & .084\\
+7 & .27--.3 & 1.082 & .211 & .066 & .00047 & .263 & .026 & .019 & .062 & .053 & .061\\
+7 & other & 1.082 & .211 & .066 & .00047 & .263 & .026 & .019 & 0 & .077 & .085\\
+
+\hline\end{tabular}}\par\smallskip
+
+For the gap use the endpoint rule above, splitting at $1/(j-1)$. For example at $j=6$ and $d=.217,.23,.27$ the right $y$ exceeds $.5781,.5987,.6551$ and the left $y$ exceeds $.247,.3234,.4726$ respectively. For the cost put $p=1-2RX,K=1/[1-A(L+B)X/p],G=C+AB/p$. From
+\[\fitrow{(x-z)P(x)=\Delta_R x^2D_R(x),\qquad(z-y_0)P(y_0)=\Delta_L y_0^2D_L(y_0)}\]
+we get $x-y_0\le a(L+B)x^2/(1-2Rx)$, $x/y_0\le K$, $F(z)\le1-x+Gx^2$ using $D_L,D_R\le1$. Concavity and $4\nu x\le.2c$ yield
+\[\fitrow{T_R(x)\le\frac{-W'(x)}{xP(x)}\le\frac{2-1/x-2.8c_0x}{1-2Rx}\le T_*:=\frac{2-1/X-2.8c_0X}{p}.}\]
+Put $J=RT_*-c_0+3IX$. If the brace in the secant bound is negative we are done. Otherwise bound the cost by
+\[\fitrow{(L+B)\frac{K(1-x+Gx^2)+Jx^2}{(1-2Rx)^2}.}\]
+The derivative has sign of $K(4R-1)+2(KG+J-RK)x$, with negative constant term. Check only $1/2,X$. Except for the first two six-stage rows the gap alone suffices.
+
+\textbf{One common frequency bound.} For $j=6,.217\le d\le.27$, $U>3.71$. Define
+\[
+ B(t)=\frac{2-1/t-.1512t}{1-.412t},\quad
+ L(t,d)=3.71a\frac{1-b/16}{1-3b/8+b^2/256},\quad b=3.71^2ht.
+\]
+Then $L(x,d)\le T_R(x)\le B(x)$. On $[.5,1.075]$ the sign of $B'$ is that of $1/t^2-.824/t+.6728>0$. The fraction in $L$ increases with $b$ since the derivative numerator is $5/16-b/128+b^2/4096>0$. Both $a,h$ decrease in $d$. Thus
+\[
+ B(.85)<1.08<L(0,.27),\qquad B(.965)<1.358<1.364<L(.85,.27).
+\]
+Successively $x>.85$ and $x>.965$ throughout. At each right endpoint $D$ take the tabulated gap $g$ and lower bound $v$ on $V_*$. With $H_*=.965h(D)$, $b_*=v^2H_*$ the right side of (9.1) exceeds
+\[
+ g+H_*\left(\frac{7v^3}{432}\frac{J_4(b_*)}{(1-b_*/3)(1-3b_*/8+b_*^2/256)}-.16\right).
+\]
+Indeed the fraction increases for $0\le b<.64$ (use $V_*\le3.709,H\le.0462$), and the bracket is positive. For $(D,g,v)=(.23,.002,3.68),(.27,.028,3.64)$ this exceeds $.0506,.0683$ respectively, beating $.048,.057$.
+
+\textbf{Worked comparison for $j=6$, $.217\le d\le.23$.}
+Here the left and right steps are both ordinary. At $.217$ the formulas in Section 9.1 give $U-V_*>.00216$ by substitution (enclose the radicals to $10^{-9}$ by squaring). Use $g=.002$. The first six-stage row gives
+\[
+\begin{aligned}
+ (X,R,C,I)&=(1.075,.206,.059,.00022),\\
+ (A,L,B,c_0)&=(.329,.025,.019,.054).
+\end{aligned}
+\]
+Thus $p=.5571$, $1.02873<K<1.02874$, $.07022<G<.07023$ and $.28217<J<.28218$. Substituting the defining fractions for $K,G,J$ in the cost bound at $1/2$ and $1.075$ gives values below $.042084$ and $.047127$, respectively. The gap $g$ alone is insufficient. At $D=.23$, $V_*>3.68$ and $H_*=.965(1-.23)/(15(1+.23))$. Substitution of $v=3.68$ and $b_*=3.68^2H_*$ in the improved bound gives more than $.050686$, leaving slack greater than $.0026$ even against the rounded cost bound $.048$.
+
+\textbf{Completion of the switching proof.} We have $W_L(y_0)>W(z)\ge0$, so $y_0$ is before the first zero of $F_L$ by strict decrease. At equal $V$ the left inverse gain is larger. Its strict decrease to zero gives a larger left margin, including at infinite gain. Thus in every triple the middle value is strictly below the larger endpoint. Once an adjacent difference is nonnegative, all subsequent differences are positive. By Section 7 exactly the first $r-1$ pairs cross at finite gain. If a later adjacent crossing occurred no later than the preceding one, at that later pair's tie the middle value would be at least the left value, a contradiction. Thus the crossings are strictly ordered and each tie is minimal. Every feasible prefix inherits the argument, with lists of length at most two covered directly by Section 7.
+
+\section{Search and a stability guarantee}
+The finite reduction also gives a sharp test for the measured pair. Write
+$\mu_N(C,S)=k_v M^{(N)}$, which depends on the gains only through $C$ by Section 2. For a feasible pair with $D_1>0$,
+\[
+ \text{all admissible loops are strictly stable}
+ \quad\Longleftrightarrow\quad
+ k_v D_1<\mu_N(C,1-2D_2/D_1^2).
+\]
+Indeed, each fixed chain is stable exactly below its first crossing by Section 2, and Theorem 3.1 supplies an attaining chain even for $N=\infty$. Equality therefore admits a marginal loop, and a strict violation admits an unstable one.
+
+For example, consider a nominal gain pair $(k_p^0,k_v^0)$ and the tuning family
+$(k_p,k_v)=(\lambda^2 k_p^0,\lambda k_v^0)$, $\lambda>0$. This scales the delay-free poles by $\lambda$ while preserving $C$. The supremum of the robustly admissible scale factors is exactly $\mu_N(C,S)/(k_v^0D_1)$. Thus the same margin calculation gives a speed limit for a fixed delay-free damping ratio.
+
+At fixed $C$ use the shorter cap in Section 3. Bisect the current index interval at its lower midpoint $i$. If $M_i\le M_{i+1}$ keep indices through $i$, otherwise keep those from $i+1$. This finds the first minimizer. Check its next neighbor separately for a tie. To count transitions restore the common list under the requested order cap and search the terminal values instead. Subtract one from the first minimizing index.
+
+For list length $L$ one minimizer requires at most $\lceil\log_2 L\rceil$ exact comparisons and $\max(1,2\lceil\log_2 L\rceil)$ scalar solves. This does not bound bit complexity. Keep unresolved candidates if numerical intervals overlap. With a certified lower bound $M_-$ for $M^{(n)}$ and terminal excess at most $\eta$, every chain under cap $N$ is strictly stable for $0<T<M_-/(1+\eta)$ by the truncation theorem.
+
+\subsection{From a witness to a guarantee}
+Return to the opening example. Two stages cannot realize $S=2/5$. For three stages, $q=3/10$ and the feasible products $r>0$ form an interval. Indeed the discriminant condition
+\[
+ q^2-4q^3+(18q-4)r-27r^2\ge0
+\]
+is sufficient as well as necessary since the cubic in Section 2 has no nonpositive root. Its upper product endpoint corresponds to $Q_3$ by the sign of $\Delta e_3$ in Section 4. At $y=5/3$ we have $C\le10/3$ for every such product since $0<1-ry\le1$. Thus at $C=16$ every first crossing has $y>5/3$. The derivative bracket $2(1-2qy)$ is negative throughout the product interval, making $Q_3$ the worst three-stage chain. Its Routh column at $T=.650$ certifies stability of the entire three-stage class. With the same coefficients and gains, $Q_6$ has two unstable roots. A single unstable realization suffices to rule out a guarantee over unrestricted orders.
+
+\subsection{Choosing the least search order}
+Suppose the designer specifies $S$ and a tolerance $\varepsilon>0$ on the relative overestimate of the worst margin. With $N=\infty$ the least adequate order cap is
+\[
+ n_\varepsilon=\min\{n\ge m:E^{(n)}\le(1+\varepsilon)E^{(\infty)}\}.
+\]
+Indeed, Theorem 5.2 proves sufficiency, and if the inequality fails then some finite gain ratio violates the tolerance by convergence. The terminal minima are nonincreasing in the cap and constant once the common list is exhausted.
+
+For $S=3/5$, $K_S=22+6\sqrt{15}$ gives the common list $Q_2,\ldots,Q_{46}$. The unique terminal minimum on this list is at $Q_{29}$, with
+\[
+ 4.6380921697<E^{(\infty)}<4.6380921698.
+\]
+Theorem 5.1 therefore gives 27 finite transitions. Far fewer orders suffice if a small overestimate is acceptable. The entries below bracket $100(E^{(n)}/E^{(\infty)}-1)$.
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+Tolerance & Least cap & At preceding cap & At selected cap\\
+\hline
+$1\%$ & 4 & $(1.6948,1.6949)$ & $(.6848,.6849)$\\
+$.1\%$ & 8 & $(.1305,.1306)$ & $(.0871,.0872)$\\
+$.01\%$ & 15 & $(.01276,.01277)$ & $(.00956,.00957)$\\
+\hline
+\end{tabular}
+\end{center}
+To reproduce the bounds, bracket $d_j$ between consecutive multiples of $10^{-36}$ by integer squaring. For each $j$ use the formula for $e_p$ in Section 6.2, decreasing in $d_j$ for $p\ge2$. Bound each term of the real and imaginary products separately with its sign. Each $F$ is negative at $x=3$, and $A(x)\le x\le3<\pi$ there and to its left. Thus bisection from $[0,3]$ isolates the first zero. After 65 steps evaluate $xG$ over the resulting interval. Comparing all 45 enclosures gives the minimum and the displayed bounds without using unimodality.
+
+For example, if $M_-$ is a certified lower bound for the four-stage capped minimum at the chosen gains, $T<M_-/1.01$ with $T>0$ guarantees stability for every finite order at $S=3/5$. Equivalently, for the tuning family above, let $\widehat M$ be the four-stage capped minimum at the nominal gains. Then every $0<\lambda<\widehat M/(1.01D_1)$ is safe. The exact supremum lies between this bound and $\widehat M/D_1$. The cap limits the search for the worst realization. It gives no guarantee on the accuracy of an arbitrary four-stage fit. The argument assumes exact normalized moments, nonnegative shares and one common channel. Uncertain moments would require a bound over the admissible values of $S$, and separate filters on the two feedback paths change the characteristic equation.
+
+\textbf{Reproducibility.}
+The accompanying Python scripts use rational arithmetic for the Routh example, selected inequalities in Sections 6--9, the exclusion and comparison tables in Section 9, and the terminal enclosures above. The analytic arguments supply the parameter ranges and monotonicity used by the scripts.
+
+\section*{Disclosure on AI Use}
+OpenAI Codex assisted with literature searches, formulation of mathematical claims, proof development, counterexample searches, verification code, numerical experiments, and drafting and revising the manuscript. The numerical examples use model parameters specified in the text.
+\par\noindent\emph{Author review pending. Confirm the disclosure and responsibility statement before submission.}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ca} T. Cassidy, P. Gillich, A. R. Humphries, and C. H. van Dorp, Numerical methods and hypoexponential approximations for gamma distributed delay differential equations, IMA J. Appl. Math., 87 (2022), pp. 1043--1089.
+\bibitem{ho} W. Hou, M. Fu, H. Zhang, and Z. Wu, Consensus conditions for general second-order multi-agent systems with communication delay, Automatica, 75 (2017), pp. 293--298.
+\bibitem{ki} G. Kiss and B. Krauskopf, Stabilizing effect of delay distribution for a class of second-order systems without instantaneous feedback, Dyn. Syst., 26 (2011), pp. 85--101.
+\bibitem{bl} F. Blanchini, C. Cuba Samaniego, E. Franco, and G. Giordano, Homogeneous time constants promote oscillations in negative feedback loops, ACS Synth. Biol., 7 (2018), pp. 1481--1487.
+\bibitem{sa} Y. Sakai and K. Iwata, Sharp bounds between two R\'enyi entropies of distinct positive orders, arXiv:1605.00019.
+\bibitem{ri} C. Riener and R. Schabert, Linear slices of hyperbolic polynomials and positivity of symmetric polynomial functions, J. Pure Appl. Algebra, 228 (2024), 107552.
+\bibitem{mi} P. Milgrom and C. Shannon, Monotone comparative statics, Econometrica, 62 (1994), pp. 157--180.
+\bibitem{cj} S. A. Campbell and R. Jessop, Approximating the stability region for a differential equation with a distributed delay, Math. Model. Nat. Phenom., 4 (2009), no. 2, pp. 1--27.
+\end{thebibliography}
+\end{document}
